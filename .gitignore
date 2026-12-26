@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+adapters/0000*.safetensors
+security_fixes.patch
+secaudit.sarif

@@ -1,0 +1,14 @@
+name: SecAudit-MLX Validation
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify Python syntax and dataset schema
+        run: |
+          python -m py_compile build_dataset.py benchmark.py scanner.py app.py
+          python -c "import json; rows=[json.loads(l) for l in open('data/test.jsonl')]; assert len(rows)==20; print('Dataset schema OK:', len(rows), 'test rows')"

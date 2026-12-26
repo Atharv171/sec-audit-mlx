@@ -1,0 +1,5 @@
+mlx-lm[train]
+streamlit
+rich
+pandas
+psutil
